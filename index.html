@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+
+<head>
+
+  
+
+    <title>MCJabi Order App</title>
+
+
+
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+h1{
+    text-align:center;
+    color:#fff;
+    margin-bottom:35px;
+    font-size:42px;
+    letter-spacing:2px;
+    text-shadow:2px 3px 10px rgba(0,0,0,.3);
+}
+
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.item{
+    width:260px;
+    background:rgba(255,255,255,.95);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+    transition:.35s;
+}
+
+.item:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.item img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.item p{
+    font-size:20px;
+    color:#333;
+    margin-bottom:15px;
+}
+
+input[type="number"]{
+    width:70px;
+    padding:8px;
+    border:2px solid #ff512f;
+    border-radius:8px;
+    text-align:center;
+    font-size:16px;
+    outline:none;
+}
+
+.controls{
+    margin-top:40px;
+    text-align:center;
+}
+
+.controls label{
+    color:white;
+    font-size:20px;
+}
+
+select{
+    padding:10px 15px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    width:260px;
+}
+
+button{
+    display:block;
+    margin:25px auto;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#00c853,#64dd17);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 25px rgba(0,200,83,.4);
+}
+
+#totalPrice{
+    max-width:420px;
+    margin:30px auto;
+    padding:25px;
+    background:white;
+    border-radius:20px;
+    text-align:left;
+    font-size:20px;
+    line-height:2;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+#totalPrice strong{
+    color:#d63031;
+}
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<h1> MCJabi Order App </h1>
+
+
+
+<div class="menu">
+
+
+
+    <div class="item">
+
+        <img src="hamburger.jpg" alt="Hamburger">
+
+        <p>Hamburger - ₱100</p>
+
+
+
+        Quantity:
+
+        <input type="number" id="qty-hamburger" value="0" min="0">
+
+    </div>
+
+
+
+    <div class="item">
+
+        <img src="spaghetti.jpg" alt="Spaghetti">
+
+        <p>Spaghetti - ₱120</p>
+
+
+
+        Quantity:
+
+        <input type="number" id="qty-spaghetti" value="0" min="0">
+
+    </div>
+
+
+
+    <div class="item">
+
+        <img src="chicken.jpg" alt="Chicken">
+
+        <p>Chicken - ₱150</p>
+
+
+
+        Quantity:
+
+        <input type="number" id="qty-chicken" value="0" min="0">
+
+    </div>
+
+
+
+</div>
+
+
+
+<div class="controls">
+
+
+
+    <label><strong>Discount:</strong></label>
+
+
+
+    <select id="discount">
+
+        <option value="0">None</option>
+
+        <option value="0.25">Senior Citizen (25%)</option>
+
+        <option value="0.20">Membership Card (20%)</option>
+
+        <option value="0.15">Manager (15%)</option>
+
+    </select>
+
+
+
+    <br>
+
+
+
+    <button onclick="calculateOrder()">Compute Total</button>
+
+
+
+</div>
+
+
+
+<p id="totalPrice">
+
+    Discount: ₱0.00<br>
+
+    <strong>SubTotal: ₱0.00</strong><br>
+
+    <strong>Total Price: ₱0.00</strong>
+
+</p>
+
+
+
+<script>
+
+
+
+function calculateOrder(){
+
+
+
+    const prices = {
+
+        hamburger:100,
+
+        spaghetti:120,
+
+        chicken:150
+
+    };
+
+
+
+    const qtyHamburger =
+
+        parseInt(document.getElementById("qty-hamburger").value) || 0;
+
+
+
+    const qtySpaghetti =
+
+        parseInt(document.getElementById("qty-spaghetti").value) || 0;
+
+
+
+    const qtyChicken =
+
+        parseInt(document.getElementById("qty-chicken").value) || 0;
+
+
+
+    const subtotal =
+
+        (qtyHamburger * prices.hamburger) +
+
+        (qtySpaghetti * prices.spaghetti) +
+
+        (qtyChicken * prices.chicken);
+
+
+
+    const discountRate =
+
+        parseFloat(document.getElementById("discount").value);
+
+
+
+    const discount =
+
+        subtotal * discountRate;
+
+
+
+    const total =
+
+        subtotal - discount;
+
+
+
+    document.getElementById("totalPrice").innerHTML = `
+
+        Discount: ₱${discount.toFixed(2)}<br>
+
+        <strong>SubTotal: ₱${subtotal.toFixed(2)}</strong><br>
+
+        <strong>Total Price: ₱${total.toFixed(2)}</strong>
+
+    `;
+
+}
+
+
+
+// Automatically update total
+
+document.getElementById("qty-hamburger").addEventListener("input", calculateOrder);
+
+document.getElementById("qty-spaghetti").addEventListener("input", calculateOrder);
+
+document.getElementById("qty-chicken").addEventListener("input", calculateOrder);
+
+document.getElementById("discount").addEventListener("change", calculateOrder);
+
+
+
+// Display initial values
+
+calculateOrder();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
